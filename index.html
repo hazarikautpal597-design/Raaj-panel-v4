@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jalwa — Raaj panel v4l</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --panel-bg:#0b0b0c;
+    --header-red-start:#ff3b3b;
+    --header-red-end:#cc0f0f;
+    --accent-green:#3ef05a;
+    --accent-blue:#4cc9ff;
+    --muted:#141516;
+    --text:#e9f7ff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;overflow:hidden;}
+
+  /* ===== FIXED TOP PANEL ===== */
+  .top-panel{
+    position:fixed;top:0;left:0;width:100%;z-index:9999;
+    background:linear-gradient(180deg,#0a0a0a 0%,#0d0d0d 100%);
+    border-bottom:2px solid rgba(255,255,255,0.05);
+    box-shadow:0 8px 20px rgba(0,0,0,0.7);
+    padding:10px 0;
+  }
+  .inner{max-width:1000px;margin:auto;display:flex;flex-direction:column;gap:10px;align-items:center;}
+  
+  /* --- TELEGRAM LINK STYLES --- */
+  .telegram-link{
+    text-decoration: none; 
+    display: inline-block; 
+  }
+  .telegram-pill{
+    background:linear-gradient(90deg,#1d9bf0,#0b76d0);
+    padding:6px 14px;border-radius:20px;font-weight:900;color:#fff;
+    font-size:14px;letter-spacing:0.5px;
+  }
+  /* ---------------------------- */
+
+  .teacher-banner{
+    background:linear-gradient(90deg,var(--header-red-start),var(--header-red-end));
+    width:100%;max-width:600px;height:42px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:900;font-size:18px;letter-spacing:1px;
+    box-shadow:0 5px 14px rgba(255,60,60,0.15);
+  }
+
+  /* ===== PREDICTION ROW ===== */
+  .prediction-row{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    flex-wrap:nowrap;margin-top:4px;
+  }
+
+  /* --- BOXES --- */
+  .box{
+    width:100px; 
+    height:100px; 
+    background:var(--muted);
+    border-radius:10px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;
+    border:2px solid rgba(255,255,255,0.05);
+  }
+  .label{font-size:14px;color:#ff8b8b;font-weight:700;}
+  /* --- COLOR DOT --- */
+  .dot{
+    width:40px; 
+    height:40px; 
+    border-radius:50%;background:var(--accent-green);
+  }
+  /* --- NUMBER PREDICTION (Modified to fit 0/2/4) --- */
+  .num-prediction-text{ 
+    font-size:24px; 
+    font-weight:900;
+    color:#01310b; 
+    text-shadow: 0 0 5px rgba(255,255,255,0.5); 
+    white-space: nowrap; 
+    padding: 0 5px; 
+  }
+  .num-circle { 
+    width: auto; 
+    min-width: 40px; 
+    max-width: 90px; 
+    height: 40px; 
+    border-radius: 8px; 
+    background: linear-gradient(180deg, #bfffd8, #2ee08a); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  /* --- CENTER BOX --- */
+  .center-box{
+    width:180px; 
+    height:100px; 
+    background:#0f1113;
+    border-radius:10px;border:2px solid rgba(34,240,255,0.2);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(34,240,255,0.1);
+  }
+  .server-status{font-size:12px;color:#bfffbf;font-weight:700;}
+  /* --- PREDICTION TEXT (BIGG/SMALL) --- */
+  .prediction{
+    font-size:30px; 
+    font-weight:900;
+    letter-spacing:1px;
+    color:#4cc9ff;
+    margin-top:4px;
+  }
+
+  /* ===== PERIOD BAR (The period number) ===== */
+  .period-bar{
+    width:100%;max-width:600px;height:38px;
+    background:linear-gradient(90deg,#07110a,#0b1a11);
+    border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-weight:900;color:var(--accent-green);
+    font-size:14px;margin-top:4px;border:2px solid rgba(62,240,90,0.08);
+  }
+
+  /* ===== GAME BELOW ===== */
+  .game-wrap{
+    position:fixed;top:230px; 
+    left:0;right:0;bottom:0;
+    background:#000;
+  }
+  .game-iframe{
+    width:100%;height:100%;border:0;display:block;background:#000;
+  }
+
+  @media(max-width:720px){
+    .prediction-row{gap:8px;}
+    .box{width:80px;height:80px;}
+    .dot{width:30px;height:30px;}
+    .num-circle{min-width:30px;max-width:70px;height:30px;}
+    .num-prediction-text{font-size:18px;}
+    .center-box{width:140px;height:80px;}
+    .prediction{font-size:24px;}
+    .teacher-banner{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+  <div class="top-panel">
+    <div class="inner">
+      <a href="https://t.me/+ffWiEVDPIadkZjA1" target="_blank" class="telegram-link">
+        <div class="telegram-pill">📣 JOIN MORE VIP HACK</div>
+      </a>
+      <div class="teacher-banner">🎓 RAAJ PANEL v4</div>
+
+      <div class="prediction-row">
+        <div class="box" id="colorBox">
+          <div class="label">Colour</div>
+          <div class="dot" id="colorDot"></div>
+        </div>
+
+        <div class="center-box">
+          <div class="server-status" id="serverStatus">WinGo 1Min</div>
+          <div class="prediction" id="predictionText">--</div>
+        </div>
+
+        <div class="box">
+          <div class="label">Number</div>
+          <div class="num-circle">
+            <span class="num-prediction-text" id="numberPredictionText">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="period-bar" id="periodBar">:- PERIOD --</div>
+    </div>
+  </div>
+
+  <div class="game-wrap">
+    <iframe class="game-iframe"
+      src="https://www.jalwagameapp5.com/#/register?invitationCode=416174049222"
+      allowfullscreen></iframe>
+  </div>
+
+  <script>
+  (function(){
+    const API_URL='https://api.bdg88zf.com/api/webapi/GetGameIssue';
+    const API_PAYLOAD={
+      typeId:1,language:0,
+      random:"40079dcba93a48769c6ee9d4d4fae23f",
+      signature:"D12108C4F57C549D82B23A91E0FA20AE",
+      timestamp:1727792520
+    };
+
+    const predictionText=document.getElementById('predictionText');
+    const numberPredictionText=document.getElementById('numberPredictionText');
+    const colorDot=document.getElementById('colorDot');
+    const serverStatus=document.getElementById('serverStatus');
+    const periodBar=document.getElementById('periodBar');
+    let lastPeriod=null;
+
+    const PREDICTION_LOGIC = {
+        2: { number: '0/7', size: 'SMALL', color: 'GREEN' }, 
+        5: { number: '5/9', size: 'BIGG', color: 'GREEN' },
+        7: { number: '0/2', size: 'SMALL', color: 'RED' },
+        8: { number: '4/6', size: 'SMALL', color: 'RED' },
+        9: { number: '1/3', size: 'SMALL', color: 'GREEN' },
+        0: { number: '5/9', size: 'BIGG', color: 'RED' },
+        1: { number: '0/2/4', size: 'SMALL', color: 'RED' },
+        3: { number: '7/1', size: 'BIGG', color: 'GREEN' },
+        4: { number: '6/8', size: 'BIGG', color: 'RED' },
+        6: { number: '5/7', size: 'BIGG', color: 'GREEN' }
+    };
+
+    const COLOR_GRADIENT = {
+        'GREEN': 'linear-gradient(180deg,#bfffd8,#2ee08a)', 
+        'RED': 'linear-gradient(180deg,#ffd6d6,#ff8b8b)'     
+    };
+
+    function updatePrediction(lastDigit) {
+        const logic = PREDICTION_LOGIC[lastDigit];
+        
+        if (logic) {
+            // Update Prediction Text (BIGG/SMALL)
+            predictionText.textContent = logic.size;
+            predictionText.style.color = logic.size === 'BIGG' ? '#ff8b6b' : '#4cc9ff';
+            
+            // Update Number Prediction Text (0/2/4)
+            numberPredictionText.textContent = logic.number;
+            
+            // Update Color Dot
+            const colorKey = logic.color.toUpperCase();
+            colorDot.style.background = COLOR_GRADIENT[colorKey] || 'transparent'; 
+        } else {
+            // Error/Skip Logic
+            predictionText.textContent = 'ERROR';
+            predictionText.style.color = '#ff3b3b'; 
+            numberPredictionText.textContent = '?';
+            colorDot.style.background = 'transparent';
+        }
+    }
+
+
+    async function fetchPeriod(){
+      try{
+        // Set loading state before fetch
+        if (lastPeriod === null) {
+            predictionText.textContent='...';
+            predictionText.style.color = '#e9f7ff';
+            numberPredictionText.textContent = '-';
+            colorDot.style.background = 'transparent';
+        }
+        
+        const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(API_PAYLOAD)});
+        const j=await r.json();
+        
+        if(j && j.code===0 && j.data && j.data.issueNumber){
+          serverStatus.textContent='WinGo 1Min • ONLINE';
+          const currentPeriod=j.data.issueNumber.toString();
+          
+          if(currentPeriod!==lastPeriod){
+            lastPeriod=currentPeriod;
+            
+            // Update Period Bar instantly for the NEXT Period
+            const nextPeriodNum = parseInt(currentPeriod) + 1;
+            periodBar.textContent=':- PERIOD ' + nextPeriodNum;
+            
+            // Instantly apply the prediction for the next period (no 800ms delay)
+            const lastDigitOfCurrentPeriod = parseInt(currentPeriod.slice(-1)); 
+            if(!isNaN(lastDigitOfCurrentPeriod)){
+                updatePrediction(lastDigitOfCurrentPeriod); 
+            }
+          }
+        }else{
+          serverStatus.textContent='WinGo 1Min • OFFLINE';
+        }
+      }catch(e){
+        serverStatus.textContent='WinGo 1Min • OFFLINE';
+      }
+    }
+
+    fetchPeriod();
+    // === FIX: Change 5000ms to 1000ms for faster updates ===
+    setInterval(fetchPeriod,1000); 
+    // =======================================================
+  })();
+  </script>
+</body>
+</html>
